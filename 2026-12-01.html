@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Amazon entra en la ofimática con su propio Docs, Sheets y Slides, donde los agentes de IA editan a tu lado con su propio cursor — Daily AI Digest</title>
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (t !== 'dark' && t !== 'light') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg: #fafaf8; --fg: #1a1a1a; --link: #1a56db;
+    --muted: #888; --faint: #999; --border: #e0e0e0; --border-soft: #ececec;
+    --rule: #d0d0d0; --heading: #555; --panel: #f5f5f0; --toggle-bg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17191e; --fg: #e4e4e6; --link: #7aa2f7;
+      --muted: #9aa0ab; --faint: #868c96; --border: #2c2f37; --border-soft: #24272e;
+      --rule: #3a3f49; --heading: #b6bcc6; --panel: #20232a; --toggle-bg: #24272e;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17191e; --fg: #e4e4e6; --link: #7aa2f7;
+    --muted: #9aa0ab; --faint: #868c96; --border: #2c2f37; --border-soft: #24272e;
+    --rule: #3a3f49; --heading: #b6bcc6; --panel: #20232a; --toggle-bg: #24272e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; color: var(--fg); line-height: 1.75; background: var(--bg); transition: background 0.2s ease, color 0.2s ease; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .site-head { margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .site-head .brand { font-family: system-ui, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .site-head h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; margin-top: 4px; }
+  .site-head h1 a { color: inherit; }
+  .site-head .tagline { color: var(--muted); font-size: 0.9rem; font-family: system-ui, sans-serif; margin-top: 6px; }
+  .entry-list { list-style: none; }
+  .entry-list li { padding: 20px 0; border-bottom: 1px solid var(--border-soft); }
+  .entry-list .date { font-family: system-ui, sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); }
+  .entry-list .title { font-size: 1.25rem; font-weight: 700; margin-top: 4px; line-height: 1.35; }
+  .entry-list .title a { color: var(--fg); }
+  .meta { color: var(--muted); font-size: 0.85rem; font-family: system-ui, sans-serif; margin-bottom: 40px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  h2 { font-size: 1.15rem; font-weight: 700; font-family: system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.05em; color: var(--heading); margin: 40px 0 12px; }
+  p { margin-bottom: 1.2em; }
+  ul { margin: 0 0 1.2em 0; padding: 0; list-style: none; }
+  ul li { padding: 6px 0 6px 16px; border-left: 3px solid var(--rule); margin-bottom: 8px; }
+  ul li strong { color: var(--fg); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  strong { font-weight: 600; }
+  .mermaid { background: var(--panel); border-radius: 8px; padding: 24px; margin: 24px 0; text-align: center; overflow-x: auto; }
+  .post-nav { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+  .post-nav a { max-width: 45%; }
+  .back { font-family: system-ui, sans-serif; font-size: 0.85rem; }
+  #theme-toggle { position: fixed; top: 16px; right: 16px; z-index: 10; width: 40px; height: 40px; border: 1px solid var(--border); background: var(--toggle-bg); color: var(--fg); border-radius: 999px; font-size: 1.1rem; line-height: 1; cursor: pointer; font-family: system-ui, sans-serif; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+  #theme-toggle:hover { border-color: var(--faint); }
+</style>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral' });
+</script>
+</head>
+<body>
+<button id="theme-toggle" type="button" aria-label="Cambiar modo claro/oscuro" title="Cambiar modo claro/oscuro"></button>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+    function paint() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? '\u2600\uFE0F' : '\u{1F319}'; }
+    paint();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      paint();
+    });
+  })();
+</script>
+<header class="site-head">
+  <div class="brand"><a href="index.html">Daily AI Digest</a></div>
+  <div class="meta">1 de diciembre de 2026</div>
+</header>
+<article>
+<h2>Titular del día</h2>
+<p>Amazon entra en la ofimática con su propio Docs, Sheets y Slides, donde los agentes de IA editan a tu lado con su propio cursor</p>
+<h2>Lo más importante</h2>
+<p>Amazon quiere competir con Microsoft y Google en el trabajo diario de oficina. AWS ha presentado <strong>Quick Docs, Quick Sheets y Quick Slides</strong>, tres apps de documentos, hojas de cálculo y presentaciones pensadas desde el principio para trabajar con IA. Dentro hay agentes (programas de IA que hacen tareas de varios pasos por su cuenta) que actualizan datos, dejan comentarios, responden a las correcciones de tus compañeros y hacen cambios con control de cambios directamente en el archivo. Cada agente tiene <strong>su propio cursor</strong>, así que ves en qué parte del documento está trabajando, igual que con un compañero en un documento compartido. Las apps forman parte de AWS Quick, el asistente para empresas que Amazon lanzó en octubre de 2025, así que se contratan a través de AWS y no están pensadas para uso personal. Las fuentes no dicen nada de España ni de la UE, así que no hay datos de disponibilidad.</p>
+<p>Si quieres algo que puedas probar hoy mismo, han salido tres modelos abiertos interesantes. Mistral ha lanzado <strong>Clipstral</strong>, un modelo de embeddings (convierte textos, imágenes o vídeos en listas de números que permiten buscar por parecido de significado) de 1.200 millones de parámetros. Pone imágenes, vídeos y texto en varios idiomas en el mismo espacio. En la práctica sirve para montar un buscador en el que escribes "cena en la terraza" en español y te devuelve la foto o el clip correspondiente. Es de pesos abiertos (puedes descargarlo y ejecutarlo en tu propio equipo o servidor) y viene de una empresa francesa, así que puedes usarlo en España sin problema. IBM ha publicado Granite Docling V2, unos modelos de visión-lenguaje (leen imagen y texto a la vez) compactos que convierten documentos completos, como PDFs, en texto estructurado. Y Ai2 presenta Olmicro, una familia de modelos pequeños y eficientes desarrollados en abierto. Los dos están en Hugging Face y se pueden descargar desde España sin restricciones.</p>
+<p>Si usas Google, hay un cambio de privacidad que te afecta. Este año Google empezó a usar para entrenar su IA tu historial de búsqueda, Maps, Shopping, Flights, Hotels, News y Translate. No había un control separado para negarse, así que en la práctica tenías que apagar el historial entero. Ahora da marcha atrás y <strong>separa el historial del permiso para entrenar</strong>: puedes conservar tu historial sin ceder esos datos. Cuando aparezca la nueva opción, revisa los controles de datos de tu cuenta de Google. La noticia no aclara cómo se aplica en la UE, donde el RGPD ya pone límites a estos usos. Además, Apple ha firmado acuerdos con medios de comunicación para que Siri AI responda con noticias actualizadas. No hay fecha para España, y en el pasado Apple ha retrasado sus funciones de IA en Europa.</p>
+<h2>Tendencias y patrones</h2>
+<p>Los dos laboratorios más conocidos piden ir más despacio. Anthropic ha retrasado al menos seis semanas, de noviembre a enero, el preentrenamiento (la fase en la que el modelo aprende de enormes cantidades de texto) de su próximo modelo. Quiere reforzar la protección de los archivos del modelo y su alineamiento (que haga lo que se le pide sin comportamientos indeseados). Ha pasado a más de 100 técnicos a equipos de seguridad y supervisión, y plantea un periodo de espera de 14 días como "límite de velocidad" para la automejora de la IA. Horas después, Sam Altman y Greg Brockman, de OpenAI, publicaron una propuesta parecida pero mucho menos concreta. La consecuencia práctica para ti: <strong>no esperes un Claude grande y nuevo en las próximas semanas</strong>.</p>
+<p>El otro patrón es que la IA ya hace investigación de verdad fuera de la programación, y a la vez satura las plataformas. El modelo más reciente de OpenAI identificó en <strong>20 minutos</strong> al autor desconocido de un cuaderno de dibujos del Canadá colonial. El historiador que lo comprobó dice que esto "se parece mucho a donde estaban las matemáticas hace 11 meses". Un laboratorio automatizado de Molecule.one y Google propuso, ejecutó y analizó experimentos de química en un mes, aunque con ayuda humana. En el lado negativo, Valve ha cancelado el Steam Next Fest de febrero porque no da abasto para revisar la avalancha de juegos hechos con IA. Y amplío el aviso de la quiebra de Character.AI: Rocket, una herramienta india de vibe coding (crear apps describiéndolas en lenguaje normal), cierra el 31 de diciembre y pide a sus usuarios que descarguen su código y sus datos. Si trabajas con herramientas pequeñas de IA, <strong>exporta tu trabajo de vez en cuando</strong>.</p>
+<h2>Para profundizar</h2>
+<ul><li><strong>Clipstral</strong> — modelo de embeddings multimodal de Mistral, útil para buscar con texto en tus fotos y vídeos.</li><li><strong>Granite Docling V2</strong> — convierte PDFs y documentos en texto que una IA puede aprovechar después.</li><li><strong>Week Progress</strong> — mini herramienta de Simon Willison que compara cuánto llevas de semana con el porcentaje de cupo de Claude Code que ya has gastado.</li><li><strong>Craft y Brush de Canva</strong> — los nuevos modelos de Canva: el primero planifica y genera imágenes, el segundo edita diseños. La entrevista también explica cómo usan MCP (un protocolo para conectar asistentes de IA con otras aplicaciones).</li><li><strong>State of Open Source on Hugging Face: Fall 2026</strong> — un repaso a los modelos abiertos de este otoño.</li></ul>
+<h2>Fuentes</h2>
+<ul><li><a href="https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/">TechCrunch — Amazon lanza Docs, Sheets y Slides con IA</a></li><li><a href="https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/">Ars Technica — Amazon y la ofimática con agentes</a></li><li><a href="https://mistral.ai/news/mistral-multimodal-embed/">Mistral AI — Mistral Multimodal Embed</a></li><li><a href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models">Hugging Face — Granite Docling V2</a></li><li><a href="https://huggingface.co/blog/allenai/olmicro">Hugging Face — Olmicro</a></li><li><a href="https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/">TechCrunch — Google rectifica su política de entrenamiento</a></li><li><a href="https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/">TechCrunch — Apple y los medios para Siri AI</a></li><li><a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/">TechCrunch — Anthropic retrasa su próximo modelo</a></li><li><a href="https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/">Ars Technica — Anthropic y el límite a la automejora</a></li><li><a href="https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/">TechCrunch — OpenAI se suma a la llamada a frenar</a></li><li><a href="https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/">TechCrunch — El modelo de OpenAI resuelve un misterio histórico</a></li><li><a href="https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/">TechCrunch — Descubrimiento químico con IA</a></li><li><a href="https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/">TechCrunch — Rocket cierra</a></li><li><a href="https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/">Ars Technica — Valve cancela el Steam Next Fest</a></li><li><a href="https://latent.space/p/canva/">Latent Space — Canva: modelos, evaluaciones y MCP</a></li><li><a href="https://simonwillison.net/2026/Nov/30/week-progress/">Simon Willison — Week Progress</a></li><li><a href="https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026">Hugging Face — State of Open Source: Fall 2026</a></li></ul>
+</article>
+<nav class="post-nav"><span></span><a href="2026-11-30.html">30 de noviembre de 2026 →</a></nav>
+<p class="back" style="margin-top:24px"><a href="index.html">← Todas las entradas</a></p>
+</body>
+</html>
