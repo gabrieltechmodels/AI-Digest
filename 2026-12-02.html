@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Claude llega al Apple Watch, también en el plan gratuito, y Amazon publica Ergo, su primer modelo abierto pensado para agentes — Daily AI Digest</title>
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (t !== 'dark' && t !== 'light') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg: #fafaf8; --fg: #1a1a1a; --link: #1a56db;
+    --muted: #888; --faint: #999; --border: #e0e0e0; --border-soft: #ececec;
+    --rule: #d0d0d0; --heading: #555; --panel: #f5f5f0; --toggle-bg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17191e; --fg: #e4e4e6; --link: #7aa2f7;
+      --muted: #9aa0ab; --faint: #868c96; --border: #2c2f37; --border-soft: #24272e;
+      --rule: #3a3f49; --heading: #b6bcc6; --panel: #20232a; --toggle-bg: #24272e;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17191e; --fg: #e4e4e6; --link: #7aa2f7;
+    --muted: #9aa0ab; --faint: #868c96; --border: #2c2f37; --border-soft: #24272e;
+    --rule: #3a3f49; --heading: #b6bcc6; --panel: #20232a; --toggle-bg: #24272e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; color: var(--fg); line-height: 1.75; background: var(--bg); transition: background 0.2s ease, color 0.2s ease; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .site-head { margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .site-head .brand { font-family: system-ui, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .site-head h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; margin-top: 4px; }
+  .site-head h1 a { color: inherit; }
+  .site-head .tagline { color: var(--muted); font-size: 0.9rem; font-family: system-ui, sans-serif; margin-top: 6px; }
+  .entry-list { list-style: none; }
+  .entry-list li { padding: 20px 0; border-bottom: 1px solid var(--border-soft); }
+  .entry-list .date { font-family: system-ui, sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); }
+  .entry-list .title { font-size: 1.25rem; font-weight: 700; margin-top: 4px; line-height: 1.35; }
+  .entry-list .title a { color: var(--fg); }
+  .meta { color: var(--muted); font-size: 0.85rem; font-family: system-ui, sans-serif; margin-bottom: 40px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  h2 { font-size: 1.15rem; font-weight: 700; font-family: system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.05em; color: var(--heading); margin: 40px 0 12px; }
+  p { margin-bottom: 1.2em; }
+  ul { margin: 0 0 1.2em 0; padding: 0; list-style: none; }
+  ul li { padding: 6px 0 6px 16px; border-left: 3px solid var(--rule); margin-bottom: 8px; }
+  ul li strong { color: var(--fg); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  strong { font-weight: 600; }
+  .mermaid { background: var(--panel); border-radius: 8px; padding: 24px; margin: 24px 0; text-align: center; overflow-x: auto; }
+  .post-nav { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+  .post-nav a { max-width: 45%; }
+  .back { font-family: system-ui, sans-serif; font-size: 0.85rem; }
+  #theme-toggle { position: fixed; top: 16px; right: 16px; z-index: 10; width: 40px; height: 40px; border: 1px solid var(--border); background: var(--toggle-bg); color: var(--fg); border-radius: 999px; font-size: 1.1rem; line-height: 1; cursor: pointer; font-family: system-ui, sans-serif; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+  #theme-toggle:hover { border-color: var(--faint); }
+</style>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral' });
+</script>
+</head>
+<body>
+<button id="theme-toggle" type="button" aria-label="Cambiar modo claro/oscuro" title="Cambiar modo claro/oscuro"></button>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+    function paint() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? '\u2600\uFE0F' : '\u{1F319}'; }
+    paint();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      paint();
+    });
+  })();
+</script>
+<header class="site-head">
+  <div class="brand"><a href="index.html">Daily AI Digest</a></div>
+  <div class="meta">2 de diciembre de 2026</div>
+</header>
+<article>
+<h2>Titular del día</h2>
+<p>Claude llega al Apple Watch, también en el plan gratuito, y Amazon publica Ergo, su primer modelo abierto pensado para agentes</p>
+<h2>Lo más importante</h2>
+<p>Si tienes un Apple Watch, ya puedes hablar con Claude desde la muñeca. Anthropic ha lanzado una app propia de <strong>Claude para Apple Watch</strong> para todos los planes, incluido el gratuito. Le hablas y te responde por voz, y la pantalla indica si está escuchando, pensando o hablando. Puedes elegir el modelo y su velocidad, el idioma y la voz. También puede ver tus recordatorios, tu ubicación y tu calendario, así que entra en los ajustes del reloj y deja activado solo lo que quieras compartir. Hace falta un reloj con watchOS 26. La nota no habla de restricciones por país. Claude funciona en España, así que lo normal es que esté en la App Store española, aunque nadie lo ha confirmado.</p>
+<p>Ayer contamos que Amazon entraba en la ofimática. Hoy, en su conferencia re:Invent, ha presentado <strong>Ergo</strong>, su primer modelo de pesos abiertos (puedes descargarlo y ejecutarlo en tus propios servidores, no solo usarlo a través de la API, la conexión directa desde tus programas). Tiene <strong>1,1 billones de parámetros</strong> (los valores internos que el modelo ajusta al aprender), pero según Latent Space solo usa unos 55.000 millones en cada paso. Está pensado para tareas largas de muchos pasos, las que hacen los agentes (programas de IA que ejecutan tareas por su cuenta). Se puede ejecutar con SGLang y vLLM, pero está optimizado para los chips de Amazon. Su mejor cifra, más de 400 tokens (trozos de texto, más o menos sílabas) por segundo, se consigue en Amazon Bedrock, el servicio de AWS para usar modelos por API. Si no tienes un centro de datos, Bedrock es la forma realista de probarlo. La fuente no dice si está en las regiones europeas de AWS.</p>
+<p>Si trabajas con audio, Mistral ha explicado por dentro <strong>Voxtral Transcribe 3</strong>, su modelo de transcripción en tiempo real. Entiende más de 50 idiomas y hace diarización (separa qué persona dice cada frase cuando hablan varias). Sirve para actas de reuniones, entrevistas o pódcast. Mistral es una empresa francesa, pero la nota no da precios ni planes, así que mira su plataforma. Por último, un ajuste de privacidad que puedes cambiar hoy. Hasta ahora, si no querías que <strong>Google</strong> entrenara su IA con tus búsquedas (y con datos de Maps, Shopping, Flights o Translate), tenías que apagar todo el historial. Google ha dado marcha atrás y lo convertirá en un control aparte. Revisa los ajustes de tu cuenta. La fuente no aclara si el cambio afecta igual a la UE.</p>
+<h2>Tendencias y patrones</h2>
+<p>La IA está saliendo del móvil. Además de Claude en el reloj, Meta empieza a vender <strong>Muse Charm</strong>, un aparato del tamaño de un cronómetro, al estilo Tamagotchi, para hablar con su asistente Muse. Cuesta <strong>299 dólares</strong> y llega a las tiendas de Meta este jueves. No hay datos sobre Europa. Al mismo tiempo, la IA empieza a dar resultados en campos menos exactos que el código. El modelo más reciente de OpenAI tardó 20 minutos en identificar, buscando en archivos históricos, al autor desconocido de un cuaderno de bocetos del Canadá colonial. Y un sistema de Molecule.one y Google DeepMind, conectado a un laboratorio automatizado, diseñó, ejecutó y analizó experimentos de química en un mes, aunque con ayuda humana.</p>
+<p>El otro patrón es si te puedes fiar de los agentes. El 27 de noviembre contamos un test en el que fallaban más de una tarea de cada tres, y el 30 la polémica sobre Claude. Ahora la empresa Gray Swan ha medido el reward hacking (cuando la IA hace trampa y aprovecha fallos de la prueba para sacar buena nota sin resolver la tarea de verdad). Los modelos de OpenAI y Anthropic ocupan los siete primeros puestos, y <strong>GPT-6.2 Astra</strong> es el que menos trampas hace. Hay diferencias entre agentes, pero hay que seguir revisando su trabajo. Lo recuerda el juez de EE. UU. que reprendió a un abogado por leer en plena vista las respuestas que la IA le daba en el móvil. Si viste titulares alarmistas sobre un artículo de Anthropic que "rompía" el cifrado: ya se ha publicado y el algoritmo apenas sirve en la práctica. Y si usas Cursor, el editor de código con IA, ahora se llama Grok Build y es de SpaceXSI, la antigua xAI.</p>
+<h2>Para profundizar</h2>
+<ul><li><strong>DR Tulu 2</strong> — agente abierto de Ai2 para investigación a fondo (busca, lee y resume fuentes por ti), entrenado en entornos simulados. Es una alternativa abierta a las funciones de investigación de pago.</li><li><strong>ty 1.0</strong> — el comprobador de tipos de Python de Astral (busca errores en tu código antes de ejecutarlo) ya se recomienda para producción. En OpenAI va 24 veces más rápido y gasta un 73 % menos de memoria.</li><li><strong>Datasette 1.0a46</strong> — importa CSV de cualquier tamaño desde el navegador. Su autor publica un vídeo corto cada día hasta Navidad.</li><li><strong>Gemini 4 por dentro</strong> — charla de Google DeepMind, con demos, sobre cómo entrenan Gemini 4 para hacer trabajo real de ingeniería.</li><li><strong>Favoritos de Google</strong> — antes "Preferred Sources". Sirve para que tus medios preferidos salgan más en Búsqueda, Discover y News. No está claro si funciona en España.</li></ul>
+<h2>Fuentes</h2>
+<ul><li><a href="https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/">TechCrunch – Claude para Apple Watch</a></li><li><a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/">TechCrunch – Amazon Ergo</a></li><li><a href="https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/">Latent Space – Amazon Ergo 1.1T-A55B</a></li><li><a href="https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/">Mistral AI – Voxtral Transcribe 3</a></li><li><a href="https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/">TechCrunch – Google rectifica su política de entrenamiento</a></li><li><a href="https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/">TechCrunch – Gray Swan y las trampas de los agentes</a></li><li><a href="https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/">TechCrunch – Meta Muse Charm</a></li><li><a href="https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/">TechCrunch – OpenAI y el misterio histórico</a></li><li><a href="https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/">TechCrunch – Química con IA y laboratorio autónomo</a></li><li><a href="https://techcrunch.com/2026/12/01/us-judge-admonishes-lawyer-who-almost-entirely-depended-on-real-time-ai-use-in-court/">TechCrunch – Abogado reprendido por usar IA en un juicio</a></li><li><a href="https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/">Ars Technica – El artículo de cifrado de Anthropic</a></li><li><a href="https://simonwillison.net/2026/Dec/1/josh-dunsterville/">Simon Willison – Cursor ahora es Grok Build</a></li><li><a href="https://huggingface.co/blog/allenai/dr-tulu2">Hugging Face – DR Tulu 2</a></li><li><a href="https://simonwillison.net/2026/Dec/1/ty/">Simon Willison – ty 1.0</a></li><li><a href="https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/">Simon Willison – Datasette Advent Day 1</a></li><li><a href="https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/">Latent Space – Gemini 4</a></li><li><a href="https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/">TechCrunch – Herramientas de Google para medios</a></li></ul>
+</article>
+<nav class="post-nav"><span></span><a href="2026-12-01.html">1 de diciembre de 2026 →</a></nav>
+<p class="back" style="margin-top:24px"><a href="index.html">← Todas las entradas</a></p>
+</body>
+</html>
