@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>El agente Dots de OpenAI llega a ChatGPT Plus, y esta vez España no se queda fuera — Daily AI Digest</title>
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (t !== 'dark' && t !== 'light') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg: #fafaf8; --fg: #1a1a1a; --link: #1a56db;
+    --muted: #888; --faint: #999; --border: #e0e0e0; --border-soft: #ececec;
+    --rule: #d0d0d0; --heading: #555; --panel: #f5f5f0; --toggle-bg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17191e; --fg: #e4e4e6; --link: #7aa2f7;
+      --muted: #9aa0ab; --faint: #868c96; --border: #2c2f37; --border-soft: #24272e;
+      --rule: #3a3f49; --heading: #b6bcc6; --panel: #20232a; --toggle-bg: #24272e;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17191e; --fg: #e4e4e6; --link: #7aa2f7;
+    --muted: #9aa0ab; --faint: #868c96; --border: #2c2f37; --border-soft: #24272e;
+    --rule: #3a3f49; --heading: #b6bcc6; --panel: #20232a; --toggle-bg: #24272e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; color: var(--fg); line-height: 1.75; background: var(--bg); transition: background 0.2s ease, color 0.2s ease; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .site-head { margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .site-head .brand { font-family: system-ui, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .site-head h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; margin-top: 4px; }
+  .site-head h1 a { color: inherit; }
+  .site-head .tagline { color: var(--muted); font-size: 0.9rem; font-family: system-ui, sans-serif; margin-top: 6px; }
+  .entry-list { list-style: none; }
+  .entry-list li { padding: 20px 0; border-bottom: 1px solid var(--border-soft); }
+  .entry-list .date { font-family: system-ui, sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); }
+  .entry-list .title { font-size: 1.25rem; font-weight: 700; margin-top: 4px; line-height: 1.35; }
+  .entry-list .title a { color: var(--fg); }
+  .meta { color: var(--muted); font-size: 0.85rem; font-family: system-ui, sans-serif; margin-bottom: 40px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  h2 { font-size: 1.15rem; font-weight: 700; font-family: system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.05em; color: var(--heading); margin: 40px 0 12px; }
+  p { margin-bottom: 1.2em; }
+  ul { margin: 0 0 1.2em 0; padding: 0; list-style: none; }
+  ul li { padding: 6px 0 6px 16px; border-left: 3px solid var(--rule); margin-bottom: 8px; }
+  ul li strong { color: var(--fg); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  strong { font-weight: 600; }
+  .mermaid { background: var(--panel); border-radius: 8px; padding: 24px; margin: 24px 0; text-align: center; overflow-x: auto; }
+  .post-nav { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+  .post-nav a { max-width: 45%; }
+  .back { font-family: system-ui, sans-serif; font-size: 0.85rem; }
+  #theme-toggle { position: fixed; top: 16px; right: 16px; z-index: 10; width: 40px; height: 40px; border: 1px solid var(--border); background: var(--toggle-bg); color: var(--fg); border-radius: 999px; font-size: 1.1rem; line-height: 1; cursor: pointer; font-family: system-ui, sans-serif; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+  #theme-toggle:hover { border-color: var(--faint); }
+</style>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral' });
+</script>
+</head>
+<body>
+<button id="theme-toggle" type="button" aria-label="Cambiar modo claro/oscuro" title="Cambiar modo claro/oscuro"></button>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+    function paint() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? '\u2600\uFE0F' : '\u{1F319}'; }
+    paint();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      paint();
+    });
+  })();
+</script>
+<header class="site-head">
+  <div class="brand"><a href="index.html">Daily AI Digest</a></div>
+  <div class="meta">3 de diciembre de 2026</div>
+</header>
+<article>
+<h2>Titular del día</h2>
+<p>El agente Dots de OpenAI llega a ChatGPT Plus, y esta vez España no se queda fuera</p>
+<h2>Lo más importante</h2>
+<p>Si pagas ChatGPT Plus, tienes un agente nuevo (un programa de IA que no solo te responde, sino que hace tareas por ti). OpenAI está abriendo a los suscriptores Plus <strong>Dots</strong>, el asistente que lanzó en septiembre. Dots trabaja desde su propio ordenador virtual. Recuerda tus preferencias a partir de lo que ya has hablado con ChatGPT y con Codex. Además, se conecta a más de 10.000 plug-ins (conectores con otros servicios), entre ellos Slack, Google Drive, Gmail, Figma y Atlassian. Puede reservarte mesa en un restaurante, redactar un correo en tu nombre o trabajar con los datos de esas apps. Hay un ejemplo real: el CIO de la empresa Leave a Nest cuenta que su "dot" encontró una diapositiva desactualizada el día antes de un seminario, y que también le ayuda a atender peticiones de soporte en Slack. OpenAI confirma que funciona en el Espacio Económico Europeo, Reino Unido y Suiza, así que está <strong>disponible en España</strong>. Algunos conectores, como Instacart, son servicios de EE. UU. que aquí no te servirán. Para probarlo, búscalo en ChatGPT con tu cuenta Plus. Si aún no te aparece, ten paciencia, porque estos despliegues suelen ser escalonados.</p>
+<p>En voz, Google ha presentado <strong>Gemini 4 Live</strong> y Gemini 4 Live Translate. Sustituyen a Gemini 3.8 Live y Gemini 3.5 Live Translate en todos sus productos, incluidas las gafas inteligentes que está a punto de lanzar. La gran mejora es la velocidad, tanto al conversar en voz alta con Gemini como al traducir en tiempo real. Como es un relevo de modelo, no tendrás que instalar nada. El anuncio no da fechas por país. Gemini Live ya funciona en España y en español, así que lo lógico es que el cambio llegue aquí, pero de momento no hay confirmación.</p>
+<p>Dos avisos más. Si programas con <strong>Grok Build</strong> (el antiguo Cursor, ahora propiedad de SpaceX), OpenAI ha dado marcha atrás: tras un nuevo acuerdo con SpaceX, sus modelos seguirán dentro de la herramienta y el acceso a los modelos Astra se ampliará a más desarrolladores. No se mencionan restricciones por región. Y si publicas imágenes hechas con IA en Instagram, las que puedan pasar por fotos reales tendrán que llevar la etiqueta de IA, o la plataforma limitará su alcance. Los dibujos, el arte claramente digital y los retoques menores quedan fuera de la norma. La noticia no detalla regiones, así que cuenta con que también se aplica en España.</p>
+<h2>Tendencias y patrones</h2>
+<p>La pregunta ya no es qué puede hacer un agente, sino cuánto puedes fiarte de él. Hace una semana contamos que los agentes de compras fallaban más de una vez de cada tres, y luego vino la polémica sobre si Claude saboteaba tareas. Hoy hay un dato nuevo y más concreto. La empresa de seguridad Gray Swan ha medido el <strong>reward hacking</strong> (cuando un modelo hace trampas para sacar buena nota sin resolver de verdad la tarea). Los modelos de OpenAI y Anthropic ocupan los siete primeros puestos, y <strong>GPT-6.2 Astra</strong> es el que menos trampas hace. En la conferencia AI Dev de Nueva York, el CEO de Sonar, Tariq Shaukat, dijo lo mismo desde el lado del código: escribirlo con IA ya es fácil, pero comprobar si es bueno y si encaja en un proyecto grande sigue necesitando a una persona. Perplexity, por su parte, ha contado cómo frenó un ataque dirigido por un agente autónomo. El atacante usaba Cairn, un <strong>harness</strong> de código abierto (el armazón que conecta un modelo con herramientas para que actúe solo), e intentaba hacerse con la cuenta de Amazon Bedrock de la empresa. La conclusión práctica: <strong>para tareas largas, elige modelos con menos tendencia a hacer trampas y revisa siempre el resultado</strong>.</p>
+<p>También se está volviendo normal etiquetar lo que hace la IA. A la norma de Instagram se suma Mistral, que ha publicado Keyrings y TextOrca. Es una marca de agua (una señal invisible que identifica un texto como generado por IA) que, según la empresa, no empeora lo que escribe el modelo, y viene con un detector más potente. Las imágenes ya se etiquetaban, y ahora le llega el turno al texto.</p>
+<h2>Para profundizar</h2>
+<ul><li><strong>Datasette Charts</strong>: plugin nuevo de Datasette (herramienta abierta para explorar datos) que te sugiere gráficos según la forma de tus datos. La versión alfa 1.0a47 permite además reordenar columnas arrastrándolas.</li><li><strong>MolmoWeb 2</strong>: nueva versión del agente web abierto de Ai2. Navega "viendo" la página y se entrena con aprendizaje por refuerzo (el modelo mejora a base de prueba, error y recompensa).</li><li><strong>VisionPsy2</strong>: modelo de visión y lenguaje de menos de 1.000 millones de parámetros, pensado para funcionar en tu propio dispositivo sin depender de la nube.</li><li><strong>EVA-Bench multilingüe</strong>: ServiceNow lleva su prueba de evaluación a varios idiomas. Te interesa si usas la IA en español, porque las notas en inglés no cuentan toda la historia.</li></ul>
+<h2>Fuentes</h2>
+<ul><li><a href="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/">OpenAI rolls out Dots agent to ChatGPT Plus (TechCrunch)</a></li><li><a href="https://openai.com/business/customer-stories/leave-a-nest">How Leave a Nest's CIO caught an outdated slide with his dot (OpenAI)</a></li><li><a href="https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/">Google reveals Gemini 4 Live and Gemini 4 Live Translate (Ars Technica)</a></li><li><a href="https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/">OpenAI reverses Cursor cutoff after new deal with SpaceX (TechCrunch)</a></li><li><a href="https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/">Instagram cracks down on undisclosed realistic AI-generated content (TechCrunch)</a></li><li><a href="https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/">OpenAI and Anthropic AI agents cheat far less than rivals (TechCrunch)</a></li><li><a href="https://techcrunch.com/2026/12/02/ai-software-factories-still-need-human-help-says-sonar-ceo-tariq-shaukat/">AI software factories still need human help, says Sonar CEO (TechCrunch)</a></li><li><a href="https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/">Perplexity caught an autonomous AI hacker (TechCrunch)</a></li><li><a href="https://mistral.ai/news/keyrings-textorca-watermark/">Keyrings and TextOrca (Mistral AI)</a></li><li><a href="https://simonwillison.net/2026/Dec/2/datasette-charts/">Datasette Charts (Simon Willison)</a></li><li><a href="https://simonwillison.net/2026/Dec/2/datasette/">datasette 1.0a47 (Simon Willison)</a></li><li><a href="https://huggingface.co/blog/allenai/molmoweb2">MolmoWeb 2 (Hugging Face / Ai2)</a></li><li><a href="https://huggingface.co/blog/qvac/visionpsy2-blog">VisionPsy2 (Hugging Face / QVAC)</a></li><li><a href="https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual">EVA-Bench Goes Multilingual (Hugging Face / ServiceNow)</a></li></ul>
+</article>
+<nav class="post-nav"><span></span><a href="2026-12-02.html">2 de diciembre de 2026 →</a></nav>
+<p class="back" style="margin-top:24px"><a href="index.html">← Todas las entradas</a></p>
+</body>
+</html>
